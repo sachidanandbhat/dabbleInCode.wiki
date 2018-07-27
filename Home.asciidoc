@@ -13,3 +13,24 @@ public:
     }
 };
 ----
+
+Try 2;
+Use a vector to populate 1 and 0's and then just add up any hits in this vector
+
+[source,c++]
+----
+class Solution {
+public:
+    int numJewelsInStones(string J, string S) {
+        int jewels[256] = {0};
+        for (auto c:J) {
+            jewels[c] = 1;
+        }
+        int cnt = 0;
+        for (auto c:S) {
+            cnt += jewels[c];
+        }
+        return cnt;
+    }
+};
+----
